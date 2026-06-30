@@ -1,4 +1,4 @@
-const CACHE_NAME = 's3ee-timetable-cache-v1';
+const CACHE_NAME = 's3ee-timetable-cache-v2';
 const ASSETS = [
   './',
   'index.html',
