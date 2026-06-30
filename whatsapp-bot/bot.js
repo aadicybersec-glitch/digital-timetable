@@ -3,6 +3,11 @@ const path = require('path');
 const { Client, LocalAuth } = require('whatsapp-web.js');
 const qrcode = require('qrcode-terminal');
 
+const express = require('express');
+const cors = require('cors');
+const bodyParser = require('body-parser');
+const webpush = require('web-push');
+
 // Load shared timetable database
 const dataPath = path.join(__dirname, 'data.json');
 if (!fs.existsSync(dataPath)) {
@@ -10,6 +15,73 @@ if (!fs.existsSync(dataPath)) {
     process.exit(1);
 }
 const DB = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+
+// -------------------------------------------------------------
+// WEB PUSH NOTIFICATION SETUP
+// -------------------------------------------------------------
+
+// Setup VAPID Keys
+const vapidKeysPath = path.join(__dirname, 'vapid-keys.json');
+let vapidKeys;
+if (fs.existsSync(vapidKeysPath)) {
+    vapidKeys = JSON.parse(fs.readFileSync(vapidKeysPath, 'utf8'));
+} else {
+    vapidKeys = webpush.generateVAPIDKeys();
+    fs.writeFileSync(vapidKeysPath, JSON.stringify(vapidKeys, null, 2));
+    console.log('✅ Generated new VAPID keys persistent file.');
+}
+
+webpush.setVapidDetails(
+    'mailto:aadicybersec@gmail.com',
+    vapidKeys.publicKey,
+    vapidKeys.privateKey
+);
+
+// Load and save push subscriptions
+const subsPath = path.join(__dirname, 'subscriptions.json');
+let subscriptions = [];
+if (fs.existsSync(subsPath)) {
+    try {
+        subscriptions = JSON.parse(fs.readFileSync(subsPath, 'utf8'));
+    } catch (e) {
+        subscriptions = [];
+    }
+}
+
+function saveSubscription(sub) {
+    const exists = subscriptions.some(s => s.endpoint === sub.endpoint);
+    if (!exists) {
+        subscriptions.push(sub);
+        fs.writeFileSync(subsPath, JSON.stringify(subscriptions, null, 2));
+        console.log(`🔔 New subscriber registered. Total: ${subscriptions.length}`);
+    }
+}
+
+// Initialize Express Server
+const app = express();
+app.use(cors());
+app.use(bodyParser.json());
+
+// API: Get VAPID public key
+app.get('/api/vapid-public-key', (req, res) => {
+    res.json({ publicKey: vapidKeys.publicKey });
+});
+
+// API: Register subscription
+app.post('/api/subscribe', (req, res) => {
+    const sub = req.body;
+    if (sub && sub.endpoint) {
+        saveSubscription(sub);
+        res.status(201).json({ message: 'Subscribed successfully!' });
+    } else {
+        res.status(400).json({ error: 'Invalid subscription object' });
+    }
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+    console.log(`🌐 Web Push subscription server running on port ${PORT}`);
+});
 
 // Helper: Get current time converted to India Standard Time (IST - UTC+5:30)
 function getISTDate() {
@@ -85,7 +157,82 @@ function getSlotDetails(dayId, slotId) {
 }
 
 // -------------------------------------------------------------
-// BOT COMMAND IMPLEMENTATIONS
+// BACKGROUND SCHEDULE TICKER (5 Min Warnings)
+// -------------------------------------------------------------
+
+let lastNotifiedSlot = ""; // Format: "day-slot-dateString"
+
+function checkScheduleAndNotify() {
+    const now = getISTDate();
+    const dayOfWeek = now.getDay(); // 0 = Sun, 1 = Mon, ..., 6 = Sat
+    if (dayOfWeek === 0 || dayOfWeek === 6) return; // Skip weekends
+    
+    const schedule = dayOfWeek === 5 ? DB.SCHEDULES.friday : DB.SCHEDULES.default;
+    const totalMinutesNow = now.getHours() * 60 + now.getMinutes();
+    const dateString = now.toDateString();
+    
+    for (let i = 0; i < schedule.length; i++) {
+        const item = schedule[i];
+        if (item.type === "class") {
+            const startMin = timeToMinutes(item.start);
+            const diffMin = startMin - totalMinutesNow;
+            
+            // Check if class starts in exactly 5 minutes (diffMin === 5)
+            if (diffMin === 5) {
+                const slotKey = `${dayOfWeek}-${item.id}-${dateString}`;
+                if (lastNotifiedSlot !== slotKey) {
+                    lastNotifiedSlot = slotKey;
+                    
+                    const details = getSlotDetails(dayOfWeek, item.id);
+                    if (!details) continue;
+                    
+                    let title = "Class Starting Soon!";
+                    let body = "";
+                    
+                    if (details.isSplit) {
+                        title = "Labs Starting Soon!";
+                        body = `Batch A: ${details.batches.A.shortName} (Room ${details.batches.A.room}) | Batch B: ${details.batches.B.shortName} (Room ${details.batches.B.room}) starts in 5 mins!`;
+                    } else {
+                        title = `Next Up: ${details.shortName}`;
+                        body = `Starts in 5 minutes in Room ${details.room} (${details.faculty})`;
+                    }
+                    
+                    sendPushNotifications(title, body);
+                }
+                break;
+            }
+        }
+    }
+}
+
+function sendPushNotifications(title, body) {
+    console.log(`📢 Sending push alerts: "${title}" - "${body}"`);
+    const payload = JSON.stringify({ title, body, url: './index.html' });
+    
+    // Iterate backwards to allow safe removal of dead subscriptions
+    for (let i = subscriptions.length - 1; i >= 0; i--) {
+        const sub = subscriptions[i];
+        webpush.sendNotification(sub, payload)
+            .then(() => {
+                console.log(`  Sent notification to client endpoint ${i + 1}`);
+            })
+            .catch(err => {
+                console.error(`  Error sending to endpoint ${i + 1}:`, err.statusCode);
+                // If endpoint is no longer active (404 or 410 Gone), remove it
+                if (err.statusCode === 404 || err.statusCode === 410) {
+                    console.log(`  Removing expired subscription ${i + 1}`);
+                    subscriptions.splice(i, 1);
+                    fs.writeFileSync(subsPath, JSON.stringify(subscriptions, null, 2));
+                }
+            });
+    }
+}
+
+// Run schedule ticker check every 30 seconds
+setInterval(checkScheduleAndNotify, 30000);
+
+// -------------------------------------------------------------
+// BOT COMMAND RESPONSES
 // -------------------------------------------------------------
 
 function getHelpMessage() {
@@ -168,7 +315,7 @@ function getOngoingClassMessage() {
     // Case 4: Inside a class slot
     const details = getSlotDetails(dayOfWeek, activeItem.id);
     if (!details) {
-        return `🆓 *Free Period*\n🕒 Timing: ${activeItem.label}\n⏳ Ends in: *${formatDuration(timeRemainingMs)}*`;
+        return `🆓 *No Class Scheduled*\n🕒 Timing: ${activeItem.label}\n⏳ Ends in: *${formatDuration(timeRemainingMs)}*`;
     }
     
     let msg = `📚 *ONGOING PERIOD (Slot ${activeItem.id})*\n🕒 Timing: ${activeItem.label}\n⏳ Ends in: *${formatDuration(timeRemainingMs)}*\n\n`;

@@ -31,7 +31,10 @@ const sandbox = {
         setItem: () => {}
     },
     window: {
-        addEventListener: () => {}
+        addEventListener: () => {},
+        location: {
+            hostname: 'localhost'
+        }
     },
     console: console,
     setTimeout: setTimeout,

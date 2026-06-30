@@ -365,7 +365,102 @@ document.addEventListener("DOMContentLoaded", () => {
             })
             .catch(err => console.error('Service Worker registration failed:', err));
     }
+    
+    // Initialize Web Push Alerts setup
+    setupPushNotifications();
 });
+
+// Web Push Notifications Subscription Setup
+const PUSH_SERVER_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+    ? 'http://localhost:3000' 
+    : 'https://mbcet-s3ee-bot.koyeb.app'; // Replace with your production cloud app URL once deployed!
+
+function setupPushNotifications() {
+    const pushGroup = document.getElementById("push-group");
+    const pushBtn = document.getElementById("push-alerts-btn");
+    const pushText = document.getElementById("push-btn-text");
+    
+    if (!pushGroup || !pushBtn || !pushText) return;
+    
+    // Check support
+    if (!('Notification' in window) || !('PushManager' in window) || !('serviceWorker' in navigator)) {
+        console.log('[Push] Push notifications not supported on this browser.');
+        return;
+    }
+    
+    // Show the push alerts section
+    pushGroup.style.display = "block";
+    
+    // Fetch current state
+    navigator.serviceWorker.ready.then(reg => {
+        return reg.pushManager.getSubscription();
+    }).then(sub => {
+        if (sub) {
+            // Already subscribed
+            pushBtn.classList.add("active-btn");
+            pushText.textContent = "Alerts Enabled";
+        }
+    });
+    
+    pushBtn.addEventListener("click", async () => {
+        // Request Permission
+        const permission = await Notification.requestPermission();
+        if (permission !== "granted") {
+            alert("❌ Notification permission denied. Please enable notifications in your browser settings to receive timetable alerts.");
+            return;
+        }
+        
+        pushText.textContent = "Activating...";
+        
+        try {
+            // Fetch VAPID public key
+            const keyRes = await fetch(`${PUSH_SERVER_URL}/api/vapid-public-key`);
+            const keyData = await keyRes.json();
+            const pubKey = urlBase64ToUint8Array(keyData.publicKey);
+            
+            const reg = await navigator.serviceWorker.ready;
+            const sub = await reg.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: pubKey
+            });
+            
+            // Send subscription to server
+            await fetch(`${PUSH_SERVER_URL}/api/subscribe`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(sub)
+            });
+            
+            // Update button UI
+            pushBtn.classList.add("active-btn");
+            pushText.textContent = "Alerts Enabled";
+            
+            // Local fallback notification
+            reg.showNotification("🔔 Web Push Activated", {
+                body: "You will receive alerts 5 minutes before every class starts!",
+                icon: "icon.svg"
+            });
+            
+        } catch (err) {
+            console.error('[Push] Subscription failed:', err);
+            pushText.textContent = "Enable Alerts";
+            alert("❌ Failed to register push alerts. Make sure the WhatsApp Bot Express server is running and accessible.");
+        }
+    });
+}
+
+function urlBase64ToUint8Array(base64String) {
+    const padding = '='.repeat((4 - base64String.length % 4) % 4);
+    const base64 = (base64String + padding)
+        .replace(/\-/g, '+')
+        .replace(/_/g, '/');
+    const rawData = window.atob(base64);
+    const outputArray = new Uint8Array(rawData.length);
+    for (let i = 0; i < rawData.length; ++i) {
+        outputArray[i] = rawData.charCodeAt(i);
+    }
+    return outputArray;
+}
 
 // Theme toggle logic
 function initTheme() {

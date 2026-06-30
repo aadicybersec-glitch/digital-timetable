@@ -72,3 +72,49 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
+// Push Event - Handle Web Push Notifications
+self.addEventListener('push', (event) => {
+  let data = { title: 'Timetable Alert', body: 'Class starting soon!' };
+  if (event.data) {
+    try {
+      data = event.data.json();
+    } catch (e) {
+      data = { title: 'Timetable Alert', body: event.data.text() };
+    }
+  }
+  
+  const options = {
+    body: data.body,
+    icon: 'icon.svg',
+    badge: 'icon.svg',
+    vibrate: [200, 100, 200],
+    data: {
+      url: data.url || './index.html'
+    }
+  };
+  
+  event.waitUntil(
+    self.registration.showNotification(data.title, options)
+  );
+});
+
+// Notification Click Event - Open the app
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      // If a window is already open, focus it
+      for (const client of clientList) {
+        if (client.url.includes('index.html') && 'focus' in client) {
+          return client.focus();
+        }
+      }
+      // Otherwise open a new window
+      if (clients.openWindow) {
+        return clients.openWindow(event.notification.data.url || './index.html');
+      }
+    })
+  );
+});

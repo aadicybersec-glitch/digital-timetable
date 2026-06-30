@@ -5,3 +5,5 @@ whatsapp-bot/.wwebjs_auth/
 .DS_Store
 dist/
 .env
+.wwebjs_cache/
+whatsapp-bot/.wwebjs_cache/
