@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S3 EE Digital Timetable | MBCET</title>
+    <meta name="description" content="Interactive digital timetable for S3 Electrical & Electronics Engineering, Mar Baselios College of Engineering and Technology (Autonomous)">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <meta name="theme-color" content="#f4f0e6">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Timetable Header -->
+        <header>
+            <div class="header-top">
+                <div class="header-title">
+                    <h1 id="app-heading">S3 EE Class Timetable</h1>
+                    <p id="app-subheading">Department of Electrical & Electronics Engineering</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary btn-icon" id="sim-toggle" title="Toggle Simulation Sandbox">
+                        <span>🧪</span>
+                    </button>
+                    <button class="btn btn-secondary btn-icon" id="theme-toggle" aria-label="Toggle light/dark theme">
+                        <span id="theme-icon">☀️</span>
+                    </button>
+                    <button class="btn btn-primary" id="export-calendar-btn">
+                        <span>📅</span> <span class="btn-text">Export to Calendar</span>
+                    </button>
+                    <button class="btn btn-secondary" id="print-timetable-btn">
+                        <span>🖨️</span> <span class="btn-text">Print</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="badge-group">
+                <div class="badge accent" id="badge-college">
+                    <span>🏢</span> MBCET (Autonomous)
+                </div>
+                <div class="badge" id="badge-room">
+                    <span>📍</span> Room No: B 03
+                </div>
+                <div class="badge" id="badge-academic-year">
+                    <span>🎓</span> Year: 2026-2027 (Odd Semester)
+                </div>
+                <div class="badge" id="badge-start-date">
+                    <span>📅</span> Starts: 01/07/2026
+                </div>
+            </div>
+        </header>
+
+        <!-- Unified Toolbar (Personalize & Live Tracker) -->
+        <div class="toolbar-container">
+            <!-- Personalization Controls -->
+            <section class="toolbar-card filters-card" id="controls-panel">
+                <div class="filter-group">
+                    <span class="filter-label">Batch</span>
+                    <div class="selector-buttons" id="batch-selector">
+                        <button class="selector-btn active" data-batch="all" id="btn-batch-all">All</button>
+                        <button class="selector-btn" data-batch="A" id="btn-batch-a">Batch A</button>
+                        <button class="selector-btn" data-batch="B" id="btn-batch-b">Batch B</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <span class="filter-label">Minor Course</span>
+                    <div class="select-wrapper">
+                        <select class="custom-select" id="minor-select">
+                            <option value="all">Show All Minors (Overview)</option>
+                            <option value="23CSL2MG">Mathematics for Machine Learning (CS)</option>
+                            <option value="23CSL2MI">Statistics for Data Science & Time Forecasting (CS)</option>
+                            <option value="23CSL2MH">Basics of Computer Systems (CS)</option>
+                            <option value="23EECL2ME">Fundamentals of Robotics (EC)</option>
+                            <option value="23HSL2MA">Financial Management (SH)</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Real-time Class Tracker -->
+            <section class="toolbar-card tracker-card" id="live-tracker-panel">
+                <div class="status-glow"></div>
+                <div class="tracker-main">
+                    <span class="status-badge free" id="live-status-badge">Checking...</span>
+                    
+                    <div class="class-info-card">
+                        <div class="class-title" id="live-class-title">No Ongoing Class</div>
+                        <div class="class-details" id="live-class-details">
+                            <div class="class-detail-item" id="live-class-time-wrapper">
+                                <span>🕒</span> <span id="live-class-time">-- : --</span>
+                            </div>
+                            <div class="class-detail-item" id="live-class-room-wrapper">
+                                <span>📍</span> <span id="live-class-room">--</span>
+                            </div>
+                            <div class="class-detail-item" id="live-class-faculty-wrapper" style="display:none;">
+                                <span id="live-class-faculty">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="class-timer-box" id="live-timer-container">
+                    <span class="timer-label" id="timer-label-text">Time Remaining:</span>
+                    <span class="timer-value" id="timer-countdown">00m 00s</span>
+                </div>
+
+                <div class="next-class-preview" id="live-next-class-preview">
+                    <span class="next-label">Next Up</span>
+                    <div class="next-details">
+                        <span id="live-next-class-name">--</span>
+                        <span id="live-next-class-time">--</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Collapsible Dev Simulation Drawer -->
+        <div id="sim-drawer" class="sim-drawer-card" style="display: none;"></div>
+
+        <!-- Timetable Grid (Desktop View) -->
+        <main class="grid-wrapper" id="desktop-grid-container">
+            <div class="timetable-grid" id="timetable-grid-body">
+                <!-- Header: Day -->
+                <div class="grid-cell grid-header-cell"><span class="day-header">Day</span></div>
+                
+                <!-- Header Slots -->
+                <div class="grid-cell grid-header-cell">
+                    <span class="slot-number">1</span>
+                    <span class="time-header">08:20 - 09:10</span>
+                </div>
+                <div class="grid-cell grid-header-cell">
+                    <span class="slot-number">2</span>
+                    <span class="time-header">09:15 - 10:15</span>
+                </div>
+                <div class="grid-cell grid-header-cell">
+                    <span class="day-header" style="color: var(--color-break);">Interval</span>
+                    <span class="time-header">10:15 - 10:35</span>
+                </div>
+                <div class="grid-cell grid-header-cell">
+                    <span class="slot-number">3</span>
+                    <span class="time-header">10:35 - 11:35</span>
+                </div>
+                <div class="grid-cell grid-header-cell">
+                    <span class="slot-number">4</span>
+                    <span class="time-header">11:35 - 12:35</span>
+                </div>
+                <div class="grid-cell grid-header-cell">
+                    <span class="day-header" style="color: var(--color-break);">Lunch</span>
+                    <span class="time-header">12:35 - 13:30</span>
+                </div>
+                <div class="grid-cell grid-header-cell">
+                    <span class="slot-number">5</span>
+                    <span class="time-header">13:30 - 14:25</span>
+                </div>
+                <div class="grid-cell grid-header-cell">
+                    <span class="slot-number">6</span>
+                    <span class="time-header">14:25 - 15:20</span>
+                </div>
+                <div class="grid-cell grid-header-cell">
+                    <span class="day-header" style="color: var(--color-break);">Break</span>
+                    <span class="time-header">15:20 - 15:35</span>
+                </div>
+                <div class="grid-cell grid-header-cell">
+                    <span class="slot-number">7</span>
+                    <span class="time-header">15:35 - 16:30</span>
+                </div>
+                <div class="grid-cell grid-header-cell">
+                    <span class="slot-number">8*</span>
+                    <span class="time-header">16:40 - 17:30</span>
+                </div>
+                
+                <!-- Grid contents will be dynamically injected by app.js to handle custom filtering -->
+            </div>
+        </main>
+
+        <!-- Timetable Tabs (Mobile View) -->
+        <div class="mobile-tabs-container" id="mobile-tabs-view">
+            <div class="mobile-tabs-header" id="mobile-days-tabs">
+                <button class="tab-btn active" data-day="1" id="tab-mon">Mon</button>
+                <button class="tab-btn" data-day="2" id="tab-tue">Tue</button>
+                <button class="tab-btn" data-day="3" id="tab-wed">Wed</button>
+                <button class="tab-btn" data-day="4" id="tab-thu">Thu</button>
+                <button class="tab-btn" data-day="5" id="tab-fri">Fri</button>
+            </div>
+            
+            <div id="mobile-tabs-content">
+                <!-- Day panes will be dynamically generated by app.js -->
+            </div>
+        </div>
+
+        <!-- Faculty Directory Table -->
+        <section class="faculty-section" id="faculty-directory-section">
+            <h2 class="widget-title"><span>👥</span> Faculty Contact Directory</h2>
+            <div class="table-wrapper">
+                <table class="faculty-table" id="faculty-contacts-table">
+                    <thead>
+                        <tr>
+                            <th>Faculty Name</th>
+                            <th>Room No.</th>
+                            <th>Contact Details</th>
+                            <th>Subject / Course Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="faculty-table-body">
+                        <!-- Injected dynamically by app.js -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>MBCET Department of Electrical & Electronics Engineering Timetable</p>
+            <p>Generated with 💖 in interactive digital form | S3 EE (2026-2027)</p>
+        </footer>
+    </div>
+
+    <!-- Details View Modal -->
+    <div class="modal-overlay" id="detail-modal-overlay">
+        <div class="modal-content" id="detail-modal-card">
+            <button class="modal-close" id="close-modal-btn">&times;</button>
+            <div class="modal-header">
+                <span class="modal-subtitle" id="modal-category">Course Category</span>
+                <h3 class="modal-title" id="modal-course-name">Course Name</h3>
+            </div>
+            <div class="modal-info-list">
+                <div class="modal-info-item">
+                    <span class="modal-info-label">Course Code</span>
+                    <span class="modal-info-value" id="modal-course-code">--</span>
+                </div>
+                <div class="modal-info-item">
+                    <span class="modal-info-label">Day & Timing</span>
+                    <span class="modal-info-value" id="modal-timing">--</span>
+                </div>
+                <div class="modal-info-item">
+                    <span class="modal-info-label">Location / Classroom</span>
+                    <span class="modal-info-value" id="modal-classroom">--</span>
+                </div>
+                <div class="modal-info-item">
+                    <span class="modal-info-label">Instructor</span>
+                    <span class="modal-info-value" id="modal-faculty">--</span>
+                </div>
+                <div class="modal-info-item" id="modal-remarks-container">
+                    <span class="modal-info-label">Remarks</span>
+                    <span class="modal-info-value" id="modal-remarks">--</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <a href="#" class="btn btn-secondary" id="modal-call-btn">📞 Call</a>
+                <a href="#" class="btn btn-primary" id="modal-email-btn">✉️ Email Faculty</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
