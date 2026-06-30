@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: s3ee-timetable-bot
+    runtime: node
+    rootDir: telegram-bot
+    buildCommand: npm install
+    startCommand: node bot.js
+    plan: free
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false          # You enter this manually in Render dashboard
+      - key: WEBHOOK_URL
+        sync: false          # Render will give you this URL after first deploy
+      - key: CRON_SECRET
+        value: mbcet-cron-2026
+      - key: PORT
+        value: 10000         # Render's default port

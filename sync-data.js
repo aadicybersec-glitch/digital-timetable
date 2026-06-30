@@ -53,7 +53,7 @@ const exportedData = {
     TIMETABLE_GRID: sandbox.TIMETABLE_GRID
 };
 
-const targetDir = path.resolve(__dirname, 'whatsapp-bot');
+const targetDir = path.resolve(__dirname, 'telegram-bot');
 fs.mkdirSync(targetDir, { recursive: true });
 const targetFile = path.join(targetDir, 'data.json');
 fs.writeFileSync(targetFile, JSON.stringify(exportedData, null, 2));

@@ -373,7 +373,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // Web Push Notifications Subscription Setup
 const PUSH_SERVER_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
     ? 'http://localhost:3000' 
-    : 'https://mbcet-s3ee-bot.koyeb.app'; // Replace with your production cloud app URL once deployed!
+    : 'https://s3ee-timetable-bot.onrender.com'; // 👈 Replace with your actual Render URL after deploying!
 
 function setupPushNotifications() {
     const pushGroup = document.getElementById("push-group");

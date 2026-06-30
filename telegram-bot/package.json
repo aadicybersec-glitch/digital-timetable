@@ -1,16 +1,17 @@
 {
-  "name": "s3ee-timetable-whatsapp-bot",
+  "name": "s3ee-timetable-telegram-bot",
   "version": "1.0.0",
-  "description": "WhatsApp Bot for S3 EE Class Timetable",
+  "description": "Telegram Bot + Web Push Server for S3 EE Class Timetable at MBCET",
   "main": "bot.js",
   "scripts": {
     "start": "node bot.js",
     "sync": "node ../sync-data.js"
   },
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "dependencies": {
-    "whatsapp-web.js": "^1.26.0",
-    "qrcode-terminal": "^0.12.0",
-    "qrcode": "^1.5.4",
+    "node-telegram-bot-api": "^0.66.0",
     "express": "^4.19.2",
     "cors": "^2.8.5",
     "web-push": "^3.6.7",
