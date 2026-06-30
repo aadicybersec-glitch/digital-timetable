@@ -111,6 +111,59 @@ app.post(`/bot${TOKEN}`, (req, res) => {
     res.sendStatus(200);
 });
 
+// Root page — status dashboard
+app.get('/', (req, res) => {
+    const now = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+    res.send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S3 EE Timetable Bot</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Arial', sans-serif; background: #f5f5f0; min-height: 100vh;
+           display: flex; align-items: center; justify-content: center; padding: 1rem; }
+    .card { background: #fff; border: 4px solid #000; box-shadow: 8px 8px 0 #000;
+            padding: 2rem 2.5rem; max-width: 480px; width: 100%; }
+    h1 { font-size: 1.6rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+    .subtitle { font-size: 0.85rem; color: #555; margin-bottom: 1.5rem; }
+    .badge { display: inline-block; background: #000; color: #fff; font-size: 0.7rem;
+             font-weight: 800; padding: 0.2rem 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.5rem; }
+    .stat { display: flex; justify-content: space-between; border-bottom: 2px solid #eee;
+            padding: 0.6rem 0; font-size: 0.9rem; }
+    .stat:last-of-type { border-bottom: none; }
+    .stat-label { color: #555; font-weight: 600; }
+    .stat-value { font-weight: 800; }
+    .green { color: #16a34a; }
+    .footer { margin-top: 1.5rem; font-size: 0.75rem; color: #888; }
+    .endpoint { background: #f5f5f0; border: 2px solid #000; padding: 0.85rem;
+                margin-top: 1.25rem; font-size: 0.8rem; }
+    .endpoint code { font-family: monospace; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🤖 S3 EE Timetable Bot</h1>
+    <p class="subtitle">MBCET Department of Electrical &amp; Electronics Engineering</p>
+    <span class="badge">✅ Server Online</span>
+    <div class="stat"><span class="stat-label">Status</span><span class="stat-value green">Running</span></div>
+    <div class="stat"><span class="stat-label">Push Subscribers</span><span class="stat-value">${subscriptions.length}</span></div>
+    <div class="stat"><span class="stat-label">Webhook Mode</span><span class="stat-value">${WEBHOOK_URL ? 'Active' : 'Polling (local)'}</span></div>
+    <div class="stat"><span class="stat-label">Server Time (IST)</span><span class="stat-value">${now}</span></div>
+    <div class="endpoint">
+      <strong>Available Endpoints:</strong><br><br>
+      <code>GET  /health</code> — Health check<br>
+      <code>GET  /cron?secret=...</code> — Push ticker<br>
+      <code>GET  /api/vapid-public-key</code> — VAPID key<br>
+      <code>POST /api/subscribe</code> — Push subscribe
+    </div>
+    <p class="footer">Telegram: Search your bot username to start chatting.</p>
+  </div>
+</body>
+</html>`);
+});
+
 // Health check (used by cron-job.org to keep server alive)
 app.get('/health', (req, res) => {
     res.json({ status: 'ok', subscribers: subscriptions.length, time: new Date().toISOString() });

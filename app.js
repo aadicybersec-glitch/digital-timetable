@@ -373,7 +373,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // Web Push Notifications Subscription Setup
 const PUSH_SERVER_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
     ? 'http://localhost:3000' 
-    : 'https://s3ee-timetable-bot.onrender.com'; // 👈 Replace with your actual Render URL after deploying!
+    : 'https://digital-timetable.onrender.com'; // Your Render server
 
 function setupPushNotifications() {
     const pushGroup = document.getElementById("push-group");
