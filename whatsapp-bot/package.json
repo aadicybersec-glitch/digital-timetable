@@ -1,0 +1,14 @@
+{
+  "name": "s3ee-timetable-whatsapp-bot",
+  "version": "1.0.0",
+  "description": "WhatsApp Bot for S3 EE Class Timetable",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js",
+    "sync": "node ../sync-data.js"
+  },
+  "dependencies": {
+    "whatsapp-web.js": "^1.26.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

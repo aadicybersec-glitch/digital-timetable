@@ -1,0 +1,627 @@
+{
+  "CONFIG": {
+    "college": "Mar Baselios College of Engineering and Technology (Autonomous)",
+    "department": "Department of Electrical and Electronics Engineering",
+    "semester": "S3 EE",
+    "academicYear": "2026-2027 (Odd Semester)",
+    "roomNo": "B 03",
+    "startDate": "2026-07-01",
+    "endDate": "2026-11-30"
+  },
+  "COURSES": {
+    "23MA120A": {
+      "code": "23MA120A",
+      "name": "Partial Differential Equation and Complex Analysis",
+      "category": "BSC",
+      "categoryName": "Basic Science Course",
+      "shortName": "MATHS",
+      "faculty": "Ms. Uma M",
+      "room": "B 03",
+      "remarks": ""
+    },
+    "23EEB20A": {
+      "code": "23EEB20A",
+      "name": "Logic System Design",
+      "category": "PCC",
+      "categoryName": "Professional Core Course",
+      "shortName": "LSD",
+      "faculty": "Dr. Shaju George K",
+      "room": "B 03",
+      "remarks": "Lab: K-02"
+    },
+    "23EE120B": {
+      "code": "23EE120B",
+      "name": "Measurements and Instrumentation",
+      "category": "PCC",
+      "categoryName": "Professional Core Course",
+      "shortName": "M&I",
+      "faculty": "Mr. Rajish Babu P R",
+      "room": "B 03",
+      "remarks": ""
+    },
+    "23EE120C": {
+      "code": "23EE120C",
+      "name": "Electric Circuit Analysis",
+      "category": "PCC",
+      "categoryName": "Professional Core Course",
+      "shortName": "ECA",
+      "faculty": "Ms. Surasmi N L",
+      "room": "B 03",
+      "remarks": ""
+    },
+    "23ESL00A": {
+      "code": "23ESL00A",
+      "name": "Design Engineering",
+      "category": "ESC",
+      "categoryName": "Engineering Science Course",
+      "shortName": "DE",
+      "faculty": "Ms. Neetha Chandran",
+      "room": "B 03",
+      "remarks": ""
+    },
+    "23HSL2NA": {
+      "code": "23HSL2NA",
+      "name": "Professional Ethics",
+      "category": "HSC",
+      "categoryName": "Humanities & Social Sciences",
+      "shortName": "PE",
+      "faculty": "Ms. Nerlin Elizabeth Thomas",
+      "room": "B 03",
+      "remarks": ""
+    },
+    "23EEP20A": {
+      "code": "23EEP20A",
+      "name": "Electrical Network Lab",
+      "category": "PCC",
+      "categoryName": "Professional Core Course (Lab)",
+      "shortName": "Electrical Network Lab",
+      "faculty": {
+        "A": "Ms. Arya Vijayan",
+        "B": "Ms. Shyju Susan Mathew"
+      },
+      "room": "C 301",
+      "remarks": "Batch A: Ms. Arya Vijayan, Batch B: Ms. Shyju Susan Mathew"
+    },
+    "23EEP20B": {
+      "code": "23EEP20B",
+      "name": "Simulation Lab",
+      "category": "PCC",
+      "categoryName": "Professional Core Course (Lab)",
+      "shortName": "Simulation Lab",
+      "faculty": {
+        "A": "Ms. Parvathy C J",
+        "B": "Dr. Delsone S V"
+      },
+      "room": "C 300",
+      "remarks": "Batch A: Ms. Parvathy C J, Batch B: Dr. Delsone S V"
+    },
+    "23EEB20A_LAB": {
+      "code": "23EEB20A",
+      "name": "Logic System Design Lab",
+      "category": "PCC",
+      "categoryName": "Professional Core Course (Lab)",
+      "shortName": "LSD Lab",
+      "faculty": "Dr. Shaju George K",
+      "room": "Lab K-02",
+      "remarks": "Laboratory session for Logic System Design"
+    },
+    "23CSL2MC": {
+      "code": "23CSL2MC",
+      "name": "Skill Development Program",
+      "category": "neutral",
+      "categoryName": "Skill Development",
+      "shortName": "SDP",
+      "faculty": "Ms. Maireen Sasikumar",
+      "room": "C 300",
+      "remarks": ""
+    },
+    "23CSL2MG": {
+      "code": "23CSL2MG",
+      "name": "Mathematics for Machine Learning (CS Basket II)",
+      "category": "vac",
+      "categoryName": "Minor / Value Added Course",
+      "shortName": "MINORS",
+      "faculty": "Dr. Neena Raj N R",
+      "room": "B 213",
+      "remarks": "CS Basket II"
+    },
+    "23CSL2MI": {
+      "code": "23CSL2MI",
+      "name": "Statistics for Data Science & Time Forecasting (CS Basket IV)",
+      "category": "vac",
+      "categoryName": "Minor / Value Added Course",
+      "shortName": "MINORS",
+      "faculty": "FX (Faculty)",
+      "room": "B 306(a)",
+      "remarks": "CS Basket IV"
+    },
+    "23CSL2MH": {
+      "code": "23CSL2MH",
+      "name": "Basics of Computer Systems (CS Basket V)",
+      "category": "vac",
+      "categoryName": "Minor / Value Added Course",
+      "shortName": "MINORS",
+      "faculty": "Ms. Deepthi K Moorthy",
+      "room": "B 216",
+      "remarks": "CS Basket V"
+    },
+    "23EECL2ME": {
+      "code": "23EECL2ME",
+      "name": "Fundamentals of Robotics (EC Basket III)",
+      "category": "vac",
+      "categoryName": "Minor / Value Added Course",
+      "shortName": "MINORS",
+      "faculty": "Mr. Jithin M Gooye",
+      "room": "B 113",
+      "remarks": "EC Basket III"
+    },
+    "23HSL2MA": {
+      "code": "23HSL2MA",
+      "name": "Financial Management (SH Basket III)",
+      "category": "vac",
+      "categoryName": "Minor / Value Added Course",
+      "shortName": "MINORS",
+      "faculty": "Mr. Vinu V",
+      "room": "H 206",
+      "remarks": "SH Basket III"
+    }
+  },
+  "FACULTY": [
+    {
+      "name": "Dr. Praveen Raj K S",
+      "room": "B310",
+      "email": "praveenraj.ee@mbcet.ac.in",
+      "phone": "9497783325",
+      "role": "Staff Advisor"
+    },
+    {
+      "name": "Mr. Rajish Babu P R",
+      "room": "B310",
+      "email": "rajishbabu.fr@mbcet.ac.in",
+      "phone": "9605016607",
+      "role": "Staff Advisor / M&I Instructor"
+    },
+    {
+      "name": "Dr. Shaju George K",
+      "room": "B 04",
+      "email": "shaju.george@mbcet.ac.in",
+      "phone": "9947319777",
+      "role": "Staff Advisor / LSD Instructor"
+    },
+    {
+      "name": "Ms. Uma M",
+      "room": "Maths Dept",
+      "email": "uma.m@mbcet.ac.in",
+      "phone": "+919447102030",
+      "role": "Maths Instructor"
+    },
+    {
+      "name": "Ms. Surasmi N L",
+      "room": "EEE Dept",
+      "email": "surasmi.nl@mbcet.ac.in",
+      "phone": "+919447203040",
+      "role": "ECA Instructor"
+    },
+    {
+      "name": "Ms. Neetha Chandran",
+      "room": "EEE Dept",
+      "email": "neetha.chandran@mbcet.ac.in",
+      "phone": "+919447304050",
+      "role": "DE Instructor"
+    },
+    {
+      "name": "Ms. Nerlin Elizabeth Thomas",
+      "room": "HSC Dept",
+      "email": "nerlin.thomas@mbcet.ac.in",
+      "phone": "+919447405060",
+      "role": "PE Instructor"
+    },
+    {
+      "name": "Ms. Arya Vijayan",
+      "room": "EEE Dept",
+      "email": "arya.vijayan@mbcet.ac.in",
+      "phone": "+919447506070",
+      "role": "Electrical Network Lab (Batch A)"
+    },
+    {
+      "name": "Ms. Shyju Susan Mathew",
+      "room": "EEE Dept",
+      "email": "shyju.susan@mbcet.ac.in",
+      "phone": "+919447607080",
+      "role": "Electrical Network Lab (Batch B)"
+    },
+    {
+      "name": "Ms. Parvathy C J",
+      "room": "EEE Dept",
+      "email": "parvathy.cj@mbcet.ac.in",
+      "phone": "+919447708090",
+      "role": "Simulation Lab (Batch A)"
+    },
+    {
+      "name": "Dr. Delsone S V",
+      "room": "EEE Dept",
+      "email": "delsone.sv@mbcet.ac.in",
+      "phone": "+919447809000",
+      "role": "Simulation Lab (Batch B)"
+    },
+    {
+      "name": "Ms. Maireen Sasikumar",
+      "room": "EEE Dept",
+      "email": "maireen.sasikumar@mbcet.ac.in",
+      "phone": "+919447900111",
+      "role": "SDP Coordinator"
+    },
+    {
+      "name": "Dr. Neena Raj N R",
+      "room": "CSE Dept",
+      "email": "neena.raj@mbcet.ac.in",
+      "phone": "+919447000222",
+      "role": "Minor Instructor (Maths for ML)"
+    },
+    {
+      "name": "Ms. Deepthi K Moorthy",
+      "room": "CSE Dept",
+      "email": "deepthi.moorthy@mbcet.ac.in",
+      "phone": "+919447000333",
+      "role": "Minor Instructor (Basics of CS)"
+    },
+    {
+      "name": "Mr. Jithin M Gooye",
+      "room": "ECE Dept",
+      "email": "jithin.george@mbcet.ac.in",
+      "phone": "+919447000444",
+      "role": "Minor Instructor (Robotics)"
+    },
+    {
+      "name": "Mr. Vinu V",
+      "room": "SH Dept",
+      "email": "vinu.v@mbcet.ac.in",
+      "phone": "+919447000555",
+      "role": "Minor Instructor (Financial Mgmt)"
+    }
+  ],
+  "DAYS": [
+    {
+      "id": 1,
+      "name": "Monday",
+      "shortName": "Mon"
+    },
+    {
+      "id": 2,
+      "name": "Tuesday",
+      "shortName": "Tue"
+    },
+    {
+      "id": 3,
+      "name": "Wednesday",
+      "shortName": "Wed"
+    },
+    {
+      "id": 4,
+      "name": "Thursday",
+      "shortName": "Thu"
+    },
+    {
+      "id": 5,
+      "name": "Friday",
+      "shortName": "Fri"
+    }
+  ],
+  "SCHEDULES": {
+    "default": [
+      {
+        "id": 1,
+        "type": "class",
+        "start": "08:20",
+        "end": "09:10",
+        "label": "08:20 - 09:10",
+        "gridCol": 2
+      },
+      {
+        "id": 2,
+        "type": "class",
+        "start": "09:15",
+        "end": "10:15",
+        "label": "09:15 - 10:15",
+        "gridCol": 3
+      },
+      {
+        "id": "break1",
+        "type": "break",
+        "name": "Interval",
+        "start": "10:15",
+        "end": "10:35",
+        "label": "10:15 - 10:35",
+        "gridCol": 4
+      },
+      {
+        "id": 3,
+        "type": "class",
+        "start": "10:35",
+        "end": "11:35",
+        "label": "10:35 - 11:35",
+        "gridCol": 5
+      },
+      {
+        "id": 4,
+        "type": "class",
+        "start": "11:35",
+        "end": "12:35",
+        "label": "11:35 - 12:35",
+        "gridCol": 6
+      },
+      {
+        "id": "lunch",
+        "type": "break",
+        "name": "Lunch",
+        "start": "12:35",
+        "end": "13:30",
+        "label": "12:35 - 13:30",
+        "gridCol": 7
+      },
+      {
+        "id": 5,
+        "type": "class",
+        "start": "13:30",
+        "end": "14:25",
+        "label": "13:30 - 14:25",
+        "gridCol": 8
+      },
+      {
+        "id": 6,
+        "type": "class",
+        "start": "14:25",
+        "end": "15:20",
+        "label": "14:25 - 15:20",
+        "gridCol": 9
+      },
+      {
+        "id": "break2",
+        "type": "break",
+        "name": "Break",
+        "start": "15:20",
+        "end": "15:35",
+        "label": "15:20 - 15:35",
+        "gridCol": 10
+      },
+      {
+        "id": 7,
+        "type": "class",
+        "start": "15:35",
+        "end": "16:30",
+        "label": "15:35 - 16:30",
+        "gridCol": 11
+      },
+      {
+        "id": 8,
+        "type": "class",
+        "start": "16:40",
+        "end": "17:30",
+        "label": "16:40 - 17:30",
+        "gridCol": 12
+      }
+    ],
+    "friday": [
+      {
+        "id": 1,
+        "type": "class",
+        "start": "08:20",
+        "end": "09:10",
+        "label": "08:20 - 09:10",
+        "gridCol": 2
+      },
+      {
+        "id": 2,
+        "type": "class",
+        "start": "09:15",
+        "end": "10:15",
+        "label": "09:15 - 10:15",
+        "gridCol": 3
+      },
+      {
+        "id": "break1",
+        "type": "break",
+        "name": "Interval",
+        "start": "10:15",
+        "end": "10:35",
+        "label": "10:15 - 10:35",
+        "gridCol": 4
+      },
+      {
+        "id": 3,
+        "type": "class",
+        "start": "10:35",
+        "end": "11:35",
+        "label": "10:35 - 11:35",
+        "gridCol": 5
+      },
+      {
+        "id": 4,
+        "type": "class",
+        "start": "11:35",
+        "end": "12:35",
+        "label": "11:35 - 12:35",
+        "gridCol": 6
+      },
+      {
+        "id": "lunch",
+        "type": "break",
+        "name": "Lunch Break",
+        "start": "12:35",
+        "end": "14:00",
+        "label": "12:35 - 14:00",
+        "gridCol": 7
+      },
+      {
+        "id": 5,
+        "type": "class",
+        "start": "14:00",
+        "end": "14:50",
+        "label": "14:00 - 14:50",
+        "gridCol": 8
+      },
+      {
+        "id": 6,
+        "type": "class",
+        "start": "14:50",
+        "end": "15:40",
+        "label": "14:50 - 15:40",
+        "gridCol": 9
+      },
+      {
+        "id": "break2",
+        "type": "break",
+        "name": "Break",
+        "start": "15:40",
+        "end": "15:40",
+        "label": "N/A",
+        "hidden": true,
+        "gridCol": 10
+      },
+      {
+        "id": 7,
+        "type": "class",
+        "start": "15:40",
+        "end": "16:30",
+        "label": "15:40 - 16:30",
+        "gridCol": 11
+      },
+      {
+        "id": 8,
+        "type": "class",
+        "start": "16:40",
+        "end": "17:30",
+        "label": "16:40 - 17:30",
+        "gridCol": 12
+      }
+    ]
+  },
+  "TIMETABLE_GRID": {
+    "1": {
+      "2": {
+        "courseCode": "23EE120B"
+      },
+      "3": {
+        "courseCode": "23MA120A"
+      },
+      "4": {
+        "courseCode": "23EE120C"
+      },
+      "5": {
+        "courseCode": "23EEB20A_LAB",
+        "span": 3
+      },
+      "6": null,
+      "7": null
+    },
+    "2": {
+      "1": {
+        "courseCode": "MINORS",
+        "isMinorSlot": true
+      },
+      "2": {
+        "courseCode": "23EE120C"
+      },
+      "3": {
+        "span": 2,
+        "isBatchSplit": true,
+        "batches": {
+          "A": {
+            "courseCode": "23EEP20A",
+            "room": "C 301"
+          },
+          "B": {
+            "courseCode": "23EEP20B",
+            "room": "C 300"
+          }
+        }
+      },
+      "4": null,
+      "5": {
+        "courseCode": "23EE120B"
+      },
+      "6": {
+        "courseCode": "23EE120C",
+        "remarks": "Tutorial Session"
+      },
+      "7": {
+        "courseCode": "23EEB20A"
+      }
+    },
+    "3": {
+      "1": {
+        "courseCode": "MINORS",
+        "isMinorSlot": true
+      },
+      "2": {
+        "courseCode": "23MA120A"
+      },
+      "3": {
+        "courseCode": "23CSL2MC",
+        "span": 2
+      },
+      "4": null,
+      "5": {
+        "courseCode": "23HSL2NA"
+      },
+      "6": {
+        "courseCode": "23EEB20A",
+        "remarks": "Tutorial Session"
+      },
+      "7": {
+        "courseCode": "23ESL00A"
+      }
+    },
+    "4": {
+      "2": {
+        "courseCode": "23EE120C"
+      },
+      "3": {
+        "span": 2,
+        "isBatchSplit": true,
+        "batches": {
+          "A": {
+            "courseCode": "23EEP20B",
+            "room": "C 300"
+          },
+          "B": {
+            "courseCode": "23EEP20A",
+            "room": "C 301"
+          }
+        }
+      },
+      "4": null,
+      "5": {
+        "courseCode": "23MA120A"
+      },
+      "6": {
+        "courseCode": "23EE120B",
+        "remarks": "Tutorial Session"
+      },
+      "7": {
+        "courseCode": "MINORS",
+        "isMinorSlot": true
+      }
+    },
+    "5": {
+      "1": {
+        "courseCode": "23EEB20A"
+      },
+      "3": {
+        "courseCode": "23EE120C"
+      },
+      "4": {
+        "courseCode": "23HSL2NA"
+      },
+      "5": {
+        "courseCode": "23EE120B"
+      },
+      "6": {
+        "courseCode": "23MA120A"
+      },
+      "7": {
+        "courseCode": "23ESL00A"
+      }
+    }
+  }
+}
