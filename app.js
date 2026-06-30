@@ -344,10 +344,25 @@ document.addEventListener("DOMContentLoaded", () => {
     // Inject Demo Time controls inside the live tracker widget
     injectDemoControls();
     
-    // Register Service Worker for offline PWA support
+    // Register Service Worker for offline PWA support with auto-reload on update
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('service-worker.js')
-            .then(reg => console.log('Service Worker registered successfully:', reg.scope))
+            .then(reg => {
+                console.log('Service Worker registered successfully:', reg.scope);
+                
+                // Watch for updates and reload page automatically
+                reg.addEventListener('updatefound', () => {
+                    const newWorker = reg.installing;
+                    if (newWorker) {
+                        newWorker.addEventListener('statechange', () => {
+                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                console.log('[PWA] New update installed. Reloading page...');
+                                window.location.reload();
+                            }
+                        });
+                    }
+                });
+            })
             .catch(err => console.error('Service Worker registration failed:', err));
     }
 });
