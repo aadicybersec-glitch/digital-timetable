@@ -7,3 +7,5 @@ dist/
 .env
 .wwebjs_cache/
 whatsapp-bot/.wwebjs_cache/
+whatsapp-bot/vapid-keys.json
+whatsapp-bot/subscriptions.json

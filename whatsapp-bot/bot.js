@@ -2,11 +2,16 @@ const fs = require('fs');
 const path = require('path');
 const { Client, LocalAuth } = require('whatsapp-web.js');
 const qrcode = require('qrcode-terminal');
+const QRCode = require('qrcode');
 
 const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 const webpush = require('web-push');
+
+// Store latest QR string for cloud web endpoint
+let currentQRString = null;
+let botStatus = 'waiting_qr'; // waiting_qr | authenticated | ready
 
 // Load shared timetable database
 const dataPath = path.join(__dirname, 'data.json');
@@ -78,9 +83,67 @@ app.post('/api/subscribe', (req, res) => {
     }
 });
 
+// QR Code Web Page (for cloud deployment)
+// Open /qr in browser to scan the WhatsApp QR code
+app.get('/qr', async (req, res) => {
+    // Simple secret header/query check to prevent random access
+    const secret = process.env.QR_SECRET || 'mbcet-s3ee-2026';
+    if (req.query.secret !== secret) {
+        return res.status(401).send('<h2>❌ Unauthorized. Add ?secret=YOUR_QR_SECRET to the URL.</h2>');
+    }
+
+    if (botStatus === 'ready') {
+        return res.send(`
+            <!DOCTYPE html><html><head><title>Bot Status</title>
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <style>body{font-family:sans-serif;text-align:center;padding:2rem;background:#f0f9f0;}</style></head>
+            <body><h1>✅ Bot is Connected!</h1><p>WhatsApp bot is live and accepting commands. No QR needed.</p></body></html>
+        `);
+    }
+
+    if (!currentQRString) {
+        return res.send(`
+            <!DOCTYPE html><html><head><title>Waiting for QR</title>
+            <meta http-equiv="refresh" content="5">
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <style>body{font-family:sans-serif;text-align:center;padding:2rem;background:#fffde7;}</style></head>
+            <body><h2>⏳ Generating QR Code...</h2><p>Page auto-refreshes every 5 seconds. Please wait.</p></body></html>
+        `);
+    }
+
+    const qrDataURL = await QRCode.toDataURL(currentQRString, { width: 350 });
+    res.send(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Scan WhatsApp QR</title>
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <meta http-equiv="refresh" content="30">
+            <style>
+                body { font-family: 'Arial', sans-serif; background: #f0f8ff; display: flex;
+                       flex-direction: column; align-items: center; justify-content: center;
+                       min-height: 100vh; margin: 0; padding: 1rem; text-align: center; }
+                h1 { font-size: 1.5rem; color: #1a1a2e; margin-bottom: 0.25rem; }
+                p { color: #555; font-size: 0.9rem; margin-bottom: 1.5rem; }
+                img { border: 6px solid #000; border-radius: 8px; box-shadow: 6px 6px 0 #000; max-width: 360px; }
+                .warn { background: #fff3cd; border: 2px solid #ffc107; border-radius: 6px;
+                        padding: 0.75rem 1rem; margin-top: 1.25rem; font-size: 0.8rem; color: #856404; max-width: 360px; }
+            </style>
+        </head>
+        <body>
+            <h1>📱 Connect WhatsApp Bot</h1>
+            <p>Open WhatsApp → Linked Devices → Link a Device and scan:</p>
+            <img src="${qrDataURL}" alt="WhatsApp QR Code" />
+            <div class="warn">⏳ QR expires in ~60 seconds. Page refreshes automatically every 30s.</div>
+        </body>
+        </html>
+    `);
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-    console.log(`🌐 Web Push subscription server running on port ${PORT}`);
+    console.log(`🌐 Server running on port ${PORT}`);
+    console.log(`🔗 QR Page: http://localhost:${PORT}/qr?secret=${process.env.QR_SECRET || 'mbcet-s3ee-2026'}`);
 });
 
 // Helper: Get current time converted to India Standard Time (IST - UTC+5:30)
@@ -432,23 +495,44 @@ function searchFacultyMessage(query) {
 // WHATSAPP CLIENT HANDLERS
 // -------------------------------------------------------------
 
-const client = new Client({
+const puppeteerArgs = [
+    '--no-sandbox',
+    '--disable-setuid-sandbox',
+    '--disable-dev-shm-usage',
+    '--disable-accelerated-2d-canvas',
+    '--no-first-run',
+    '--no-zygote',
+    '--single-process',
+    '--disable-gpu'
+];
+
+const clientConfig = {
     authStrategy: new LocalAuth({
         dataPath: path.join(__dirname, '.wwebjs_auth')
     }),
     puppeteer: {
-        args: ['--no-sandbox', '--disable-setuid-sandbox']
+        args: puppeteerArgs,
+        // Use system Chromium on cloud (set via PUPPETEER_EXECUTABLE_PATH env var)
+        executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined
     }
-});
+};
+
+const client = new Client(clientConfig);
 
 client.on('qr', (qr) => {
+    currentQRString = qr;
+    botStatus = 'waiting_qr';
     console.log('----------------------------------------------------');
-    console.log('SCAN THE QR CODE BELOW TO CONNECT THE TIMETABLE BOT:');
+    console.log('SCAN THE QR CODE:');
+    console.log('  Local:  Scan terminal QR below');
+    console.log(`  Cloud:  Open /qr?secret=${process.env.QR_SECRET || 'mbcet-s3ee-2026'} in your browser`);
     console.log('----------------------------------------------------');
     qrcode.generate(qr, { small: true });
 });
 
 client.on('ready', () => {
+    currentQRString = null;
+    botStatus = 'ready';
     console.log('✅ WhatsApp Timetable Bot is active and listening for commands!');
 });
 

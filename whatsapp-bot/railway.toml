@@ -1,0 +1,16 @@
+[build]
+# Tell Railway to use our Dockerfile
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# Start the bot server
+startCommand = "node bot.js"
+
+# Health check so Railway knows the server is alive
+healthcheckPath = "/qr"
+healthcheckTimeout = 300
+
+# Restart policy - always keep the bot running
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 10
